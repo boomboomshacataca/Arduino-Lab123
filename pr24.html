@@ -1,0 +1,842 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- Иконка сайта (Favicon) -->
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Практическая работа 2.4 | Arduino Lab</title>
+
+    <!-- Подключаем общие стили сайта -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- ШАПКА САЙТА -->
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">A</span>
+                <span>Arduino<span class="green-text">Lab</span></span>
+            </a>
+
+            <nav class="navigation">
+                <a href="../index.html">Главная</a>
+                <a href="#rules">Правила</a>
+                <a href="#method">Методика</a>
+                <a href="#photos">Фотографии</a>
+                <a href="#videos">Видео</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- ЗАГОЛОВОК РАБОТЫ -->
+        <section class="page-hero">
+            <div class="container">
+
+                <a href="../index.html" class="back-link">
+                    ← Вернуться к практическим работам
+                </a>
+
+                <div class="small-label">ПРАКТИЧЕСКАЯ РАБОТА 2.4</div>
+
+                <h1>
+                    Бинарная
+                    <span class="green-text">схватка</span>
+                </h1>
+
+                <p>
+                    Разработка интерактивной игры на Arduino Uno,
+                    в которой необходимо переводить десятичные числа
+                    в двоичный код с помощью мембранной клавиатуры.
+                </p>
+
+                <div class="page-tags">
+                    <span>Arduino Uno</span>
+                    <span>74HC595</span>
+                    <span>LCD 16×2</span>
+                    <span>Keypad 4×4</span>
+                    <span>Binary Game</span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ЦЕЛЬ И ЗАДАНИЕ -->
+        <section class="content-section">
+            <div class="container">
+
+                <div class="content-card">
+
+                    <div class="small-label">01 / ЦЕЛЬ РАБОТЫ</div>
+
+                    <h2>Цель и <span class="green-text">задание</span></h2>
+
+                    <p>
+                        Создать на базе микроконтроллера Arduino Uno
+                        интерактивную игру «Бинарная схватка», в которой
+                        игрок переводит десятичное число от 0 до 15
+                        в четырёхбитное двоичное представление,
+                        используя мембранную клавиатуру 4×4.
+                    </p>
+
+                    <h3>В ходе работы необходимо:</h3>
+
+                    <ul class="check-list">
+                        <li>Собрать электрическую схему на Arduino Uno.</li>
+                        <li>Подключить сдвиговый регистр 74HC595.</li>
+                        <li>Подключить четыре светодиода с резисторами.</li>
+                        <li>Подключить LCD-дисплей 16×2.</li>
+                        <li>Подключить мембранную клавиатуру 4×4.</li>
+                        <li>Реализовать ввод двоичных цифр 0 и 1.</li>
+                        <li>Добавить проверку ответа, очки и жизни.</li>
+                        <li>Реализовать звуковое сопровождение игры.</li>
+                        <li>Проверить работу программы и схемы.</li>
+                    </ul>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ПРАВИЛА ИГРЫ -->
+        <section class="content-section alternate-section" id="rules">
+            <div class="container">
+
+                <div class="small-label">02 / ПРАВИЛА ИГРЫ</div>
+
+                <h2>Как проходит <span class="green-text">игра?</span></h2>
+
+                <p class="section-description">
+                    Задача игрока — правильно перевести загаданное
+                    десятичное число в двоичную систему счисления.
+                </p>
+
+                <div class="game-example">
+
+                    <div class="game-screen">
+                        <div class="screen-label">LCD DISPLAY 16×2</div>
+
+                        <div class="screen-line">
+                            Ch: 3 Ok: 0 Zh: 3
+                        </div>
+
+                        <div class="screen-line">
+                            Bin: 0011
+                        </div>
+                    </div>
+
+                    <div class="game-description">
+                        <h3>Пример игрового раунда</h3>
+
+                        <p>
+                            На дисплее появляется число 3.
+                            Игрок должен перевести его в двоичную систему
+                            и ввести ответ 0011 с клавиатуры.
+                        </p>
+
+                        <p>
+                            Во время ввода четыре светодиода показывают
+                            введённый двоичный код. После нажатия клавиши #
+                            программа проверяет ответ.
+                        </p>
+
+                        <p>
+                            При правильном ответе игрок получает очко,
+                            а программа загадывает новое число.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="rules-grid">
+
+                    <div class="rule-card">
+                        <span class="component-icon">01</span>
+                        <h3>Начало игры</h3>
+                        <p>
+                            Arduino загадывает случайное число
+                            от 0 до 15. Изначально у игрока 3 жизни.
+                        </p>
+                    </div>
+
+                    <div class="rule-card">
+                        <span class="component-icon">02</span>
+                        <h3>Ввод ответа</h3>
+                        <p>
+                            Игрок вводит двоичные цифры 0 и 1.
+                            Максимальная длина ответа — 4 символа.
+                        </p>
+                    </div>
+
+                    <div class="rule-card">
+                        <span class="component-icon">03</span>
+                        <h3>Проверка</h3>
+                        <p>
+                            Клавиша # подтверждает ответ.
+                            Правильный ответ увеличивает счёт,
+                            неправильный уменьшает количество жизней.
+                        </p>
+                    </div>
+
+                    <div class="rule-card">
+                        <span class="component-icon">04</span>
+                        <h3>Завершение</h3>
+                        <p>
+                            При потере всех трёх жизней игра заканчивается.
+                            На дисплее отображается итоговый счёт.
+                            Любая клавиша запускает новую игру.
+                        </p>
+                    </div>
+
+                </div>
+
+                <h3 class="subsection-title">Назначение клавиш</h3>
+
+                <div class="table-wrapper">
+                    <table class="connection-table">
+
+                        <thead>
+                            <tr>
+                                <th>Клавиша</th>
+                                <th>Действие</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>0 и 1</td>
+                                <td>Ввод двоичных цифр ответа. Не более четырёх символов.</td>
+                            </tr>
+
+                            <tr>
+                                <td>#</td>
+                                <td>Подтверждение и проверка введённого ответа.</td>
+                            </tr>
+
+                            <tr>
+                                <td>*</td>
+                                <td>Сброс введённого ответа и светодиодного предпросмотра.</td>
+                            </tr>
+
+                            <tr>
+                                <td>2–9, A, B, C, D</td>
+                                <td>Игнорируются во время ввода. После завершения игры любая клавиша запускает её заново.</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ОБОРУДОВАНИЕ -->
+        <section class="content-section">
+            <div class="container">
+
+                <div class="small-label">03 / КОМПОНЕНТЫ</div>
+
+                <h2>Используемое <span class="green-text">оборудование</span></h2>
+
+                <div class="component-grid">
+
+                    <div class="component-card">
+                        <span class="component-icon">01</span>
+                        <h3>Arduino Uno R3</h3>
+                        <p>Управляет логикой игры, клавиатурой, дисплеем и индикацией.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">02</span>
+                        <h3>74HC595</h3>
+                        <p>Сдвиговый регистр, позволяющий управлять четырьмя светодиодами через три вывода Arduino.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">03</span>
+                        <h3>Четыре светодиода</h3>
+                        <p>Показывают введённое двоичное значение в реальном времени.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">04</span>
+                        <h3>LCD 16×2</h3>
+                        <p>Отображает загаданное число, очки, жизни и введённый ответ.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">05</span>
+                        <h3>Клавиатура 4×4</h3>
+                        <p>Используется для ввода двоичных цифр, сброса и подтверждения ответа.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">06</span>
+                        <h3>Пьезодинамик</h3>
+                        <p>Воспроизводит звуковые сигналы при правильном и неправильном ответе.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">07</span>
+                        <h3>Резисторы</h3>
+                        <p>Ограничивают ток через светодиоды.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">08</span>
+                        <h3>Потенциометр 10 кОм</h3>
+                        <p>Используется для регулировки контрастности LCD-дисплея.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">09</span>
+                        <h3>Макетная плата</h3>
+                        <p>Обеспечивает соединение электронных компонентов без пайки.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ПОДКЛЮЧЕНИЕ -->
+        <section class="content-section alternate-section">
+            <div class="container">
+
+                <div class="small-label">04 / ПОДКЛЮЧЕНИЕ</div>
+
+                <h2>Таблица <span class="green-text">подключения</span></h2>
+
+                <div class="table-wrapper">
+
+                    <table class="connection-table">
+
+                        <thead>
+                            <tr>
+                                <th>Вывод Arduino</th>
+                                <th>Режим</th>
+                                <th>Подключение</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>D2</td>
+                                <td>OUTPUT</td>
+                                <td>Сигнальный вывод пьезодинамика.</td>
+                            </tr>
+
+                            <tr>
+                                <td>D3–D6</td>
+                                <td>INPUT_PULLUP</td>
+                                <td>Столбцы 1–4 мембранной клавиатуры.</td>
+                            </tr>
+
+                            <tr>
+                                <td>D7–D10</td>
+                                <td>OUTPUT</td>
+                                <td>Строки 1–4 мембранной клавиатуры.</td>
+                            </tr>
+
+                            <tr>
+                                <td>D11</td>
+                                <td>OUTPUT</td>
+                                <td>Вход данных DS сдвигового регистра 74HC595.</td>
+                            </tr>
+
+                            <tr>
+                                <td>D12</td>
+                                <td>OUTPUT</td>
+                                <td>Вход защёлки ST_CP регистра 74HC595.</td>
+                            </tr>
+
+                            <tr>
+                                <td>D13</td>
+                                <td>OUTPUT</td>
+                                <td>Тактовый вход SH_CP регистра 74HC595.</td>
+                            </tr>
+
+                            <tr>
+                                <td>A0</td>
+                                <td>OUTPUT / INPUT</td>
+                                <td>Вывод RS LCD-дисплея; также используется для randomSeed().</td>
+                            </tr>
+
+                            <tr>
+                                <td>A1</td>
+                                <td>OUTPUT</td>
+                                <td>Вывод E LCD-дисплея.</td>
+                            </tr>
+
+                            <tr>
+                                <td>A2</td>
+                                <td>OUTPUT</td>
+                                <td>Вывод D4 LCD-дисплея.</td>
+                            </tr>
+
+                            <tr>
+                                <td>A3</td>
+                                <td>OUTPUT</td>
+                                <td>Вывод D5 LCD-дисплея.</td>
+                            </tr>
+
+                            <tr>
+                                <td>A4</td>
+                                <td>OUTPUT</td>
+                                <td>Вывод D6 LCD-дисплея.</td>
+                            </tr>
+
+                            <tr>
+                                <td>A5</td>
+                                <td>OUTPUT</td>
+                                <td>Вывод D7 LCD-дисплея.</td>
+                            </tr>
+
+                            <tr>
+                                <td>5V</td>
+                                <td>Питание</td>
+                                <td>Питание LCD-дисплея, регистра и макетной платы.</td>
+                            </tr>
+
+                            <tr>
+                                <td>GND</td>
+                                <td>Общий</td>
+                                <td>Общая земля схемы, пьезодинамика и регистра.</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <div class="content-card" style="margin-top: 25px;">
+
+                    <h3>Подключение сдвигового регистра 74HC595</h3>
+
+                    <p>
+                        Регистру 74HC595 требуются три управляющие линии:
+                        DATA (D11), LATCH (D12) и CLOCK (D13).
+                        Четыре светодиода подключаются к выходам Q4–Q7
+                        через токоограничивающие резисторы.
+                    </p>
+
+                    <p>
+                        Выводы питания регистра: VCC (16) — к 5V,
+                        GND (8) — к GND, OE (13) — к GND.
+                        Вход сброса MR (10) должен быть подключён к 5V.
+                    </p>
+
+                </div>
+
+                <div class="content-card" style="margin-top: 20px;">
+
+                    <h3>Подключение LCD 16×2</h3>
+
+                    <p>
+                        В этой работе дисплей подключается напрямую
+                        в четырёхбитном режиме, без модуля I2C.
+                        Выводы RS, E, D4, D5, D6 и D7 подключаются
+                        соответственно к A0, A1, A2, A3, A4 и A5.
+                    </p>
+
+                    <p>
+                        Для регулировки контрастности используется
+                        потенциометр 10 кОм.
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- МЕТОДИКА -->
+        <section class="content-section" id="method">
+            <div class="container">
+
+                <div class="small-label">05 / ВЫПОЛНЕНИЕ</div>
+
+                <h2>Методика <span class="green-text">выполнения</span></h2>
+
+                <p class="section-description">
+                    Последовательность сборки электрической схемы,
+                    программирования и проверки игры.
+                </p>
+
+                <div class="steps-list">
+
+                    <div class="step-card">
+                        <span class="step-number">01</span>
+                        <div>
+                            <h3>Подготовка компонентов</h3>
+                            <p>
+                                Подготовить Arduino Uno, сдвиговый регистр
+                                74HC595, четыре светодиода, резисторы,
+                                LCD-дисплей 16×2, потенциометр 10 кОм,
+                                мембранную клавиатуру 4×4,
+                                пьезодинамик и соединительные провода.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">02</span>
+                        <div>
+                            <h3>Подключение сдвигового регистра</h3>
+                            <p>
+                                Подключить DATA к D11, LATCH к D12,
+                                CLOCK к D13. Подать питание 5V и GND.
+                                Вывод OE соединить с GND,
+                                а MR — с 5V.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">03</span>
+                        <div>
+                            <h3>Подключение светодиодов</h3>
+                            <p>
+                                Подключить четыре светодиода к выходам
+                                Q4–Q7 регистра 74HC595 через
+                                токоограничивающие резисторы.
+                                Светодиоды будут отображать двоичный код.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">04</span>
+                        <div>
+                            <h3>Подключение LCD-дисплея</h3>
+                            <p>
+                                Подключить RS к A0, E к A1,
+                                D4 к A2, D5 к A3, D6 к A4,
+                                D7 к A5. Подключить питание,
+                                общую землю и потенциометр 10 кОм
+                                для регулировки контрастности.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">05</span>
+                        <div>
+                            <h3>Подключение клавиатуры</h3>
+                            <p>
+                                Подключить четыре строки клавиатуры
+                                к D10, D9, D8 и D7,
+                                а четыре столбца — к D6, D5, D4 и D3.
+                                Для считывания нажатий использовать
+                                библиотеку Keypad.h.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">06</span>
+                        <div>
+                            <h3>Подключение пьезодинамика</h3>
+                            <p>
+                                Подключить сигнальный вывод пьезодинамика
+                                к D2, а отрицательный вывод — к GND.
+                                Он будет воспроизводить звуки правильных
+                                и неправильных ответов.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">07</span>
+                        <div>
+                            <h3>Подключение библиотек</h3>
+                            <p>
+                                Подключить Keypad.h для работы
+                                с матричной клавиатурой и LiquidCrystal.h
+                                для управления LCD-дисплеем
+                                в четырёхбитном режиме.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">08</span>
+                        <div>
+                            <h3>Создание игровой логики</h3>
+                            <p>
+                                Создать переменные для хранения
+                                загаданного числа, введённого ответа,
+                                количества очков и оставшихся жизней.
+                                Начальное количество жизней — 3.
+                                Загаданное число выбирается случайным
+                                образом в диапазоне от 0 до 15.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">09</span>
+                        <div>
+                            <h3>Реализация ввода двоичного кода</h3>
+                            <p>
+                                Разрешить ввод только символов 0 и 1.
+                                Ограничить длину ответа четырьмя символами.
+                                Отображать введённую строку на дисплее
+                                и одновременно обновлять светодиоды
+                                через регистр 74HC595.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">10</span>
+                        <div>
+                            <h3>Проверка ответа</h3>
+                            <p>
+                                При нажатии # преобразовать двоичную
+                                строку в число с помощью strtol()
+                                с основанием 2 и сравнить результат
+                                с загаданным числом. За правильный ответ
+                                начислить очко, за ошибку — отнять жизнь.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">11</span>
+                        <div>
+                            <h3>Сброс и завершение игры</h3>
+                            <p>
+                                Реализовать клавишу * для очистки
+                                текущего ответа. При потере всех жизней
+                                вывести сообщение о завершении игры
+                                и итоговый счёт. Предусмотреть перезапуск
+                                нажатием любой клавиши.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">12</span>
+                        <div>
+                            <h3>Проверка устройства</h3>
+                            <p>
+                                Проверить случайную генерацию чисел,
+                                ввод двоичного кода, отображение
+                                на светодиодах, начисление очков,
+                                уменьшение жизней и звуковые сигналы.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="content-card" style="margin-top: 30px;">
+
+                    <h3>Используемые библиотеки и функции</h3>
+
+                    <ul class="check-list">
+                        <li><b>Keypad.h</b> — работа с матричной клавиатурой 4×4.</li>
+                        <li><b>LiquidCrystal.h</b> — управление LCD-дисплеем.</li>
+                        <li><b>shiftOut()</b> — передача данных в 74HC595.</li>
+                        <li><b>strtol()</b> — преобразование двоичной строки в число.</li>
+                        <li><b>random()</b> — генерация случайного числа.</li>
+                        <li><b>tone()</b> — воспроизведение звуковых сигналов.</li>
+                    </ul>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ФОТОГРАФИИ -->
+        <section class="content-section alternate-section" id="photos">
+            <div class="container">
+
+                <div class="small-label">06 / ФОТОМАТЕРИАЛЫ</div>
+
+                <h2>Схемы и <span class="green-text">фотографии</span></h2>
+
+                <p class="section-description">
+                    Принципиальная схема, реальная сборка
+                    и виртуальная модель игры в Tinkercad.
+                </p>
+
+                <div class="photo-grid">
+
+                    <div class="photo-card">
+                        <img
+                            src="../images/pr24/scheme-principle.png"
+                            alt="Принципиальная схема игры Бинарная схватка"
+                        >
+                        <div class="photo-caption">
+                            <h3>Принципиальная схема</h3>
+                            <p>Электрическое соединение компонентов игры.</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card">
+                        <img
+                            src="../images/pr24/scheme-real.png"
+                            alt="Реальная сборка игры Бинарная схватка"
+                        >
+                        <div class="photo-caption">
+                            <h3>Реальная сборка</h3>
+                            <p>Фотография собранного устройства.</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card">
+                        <img
+                            src="../images/pr24/scheme-tinkercad.png"
+                            alt="Схема игры в Tinkercad"
+                        >
+                        <div class="photo-caption">
+                            <h3>Модель в Tinkercad</h3>
+                            <p>Виртуальная сборка и проверка схемы.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ВИДЕО -->
+        <section class="content-section" id="videos">
+            <div class="container">
+
+                <div class="small-label">07 / ВИДЕОДЕМОНСТРАЦИЯ</div>
+
+                <h2>Видео <span class="green-text">выполнения</span></h2>
+
+                <p class="section-description">
+                    Демонстрация реального устройства
+                    и виртуальной модели в Tinkercad.
+                </p>
+
+                <div class="video-grid">
+
+                    <div class="video-card">
+                        <h3>Реальная сборка</h3>
+                        <p>Демонстрация работы игры на физических компонентах.</p>
+
+                        <!--
+                            ВИДЕО РЕАЛЬНОЙ СБОРКИ
+                            Файл: videos/pr24-real.mp4
+                        -->
+                        <video controls preload="metadata">
+                            <source
+                                src="../videos/pr24-real.mp4"
+                                type="video/mp4"
+                            >
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                    </div>
+
+                    <div class="video-card">
+                        <h3>Сборка в Tinkercad</h3>
+                        <p>Демонстрация виртуальной схемы игры.</p>
+
+                        <!--
+                            ВИДЕО TINKERCAD
+                            Файл: videos/pr24-tinkercad.mp4
+                        -->
+                        <video controls preload="metadata">
+                            <source
+                                src="../videos/pr24-tinkercad.mp4"
+                                type="video/mp4"
+                            >
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- РЕЗУЛЬТАТ -->
+        <section class="content-section alternate-section">
+            <div class="container">
+
+                <div class="content-card result-card">
+
+                    <div class="small-label">08 / РЕЗУЛЬТАТ</div>
+
+                    <h2>Результат <span class="green-text">работы</span></h2>
+
+                    <p>
+                        В результате практической работы была создана
+                        интерактивная игра «Бинарная схватка» на базе
+                        Arduino Uno. Игрок переводит случайно загаданное
+                        десятичное число от 0 до 15 в двоичный код,
+                        используя мембранную клавиатуру 4×4.
+                        Введённый ответ отображается на LCD-дисплее
+                        и четырёх светодиодах через сдвиговый регистр
+                        74HC595. Также реализованы проверка ответов,
+                        подсчёт очков, система жизней, звуковое
+                        сопровождение и перезапуск игры.
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ПЕРЕХОД К ДРУГИМ РАБОТАМ -->
+        <section class="content-section">
+            <div class="container work-navigation">
+
+                <a href="pr23.html" class="outline-button">
+                    ← Предыдущая работа
+                </a>
+
+                <a href="../index.html" class="main-button">
+                    На главную <span>→</span>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">A</span>
+                <span>Arduino<span class="green-text">Lab</span></span>
+            </a>
+
+            <p>Учебная практика • Программирование микроконтроллеров • 2026</p>
+
+        </div>
+    </footer>
+
+
+    <!-- Подключаем JavaScript -->
+    <script src="../js/script.js"></script>
+
+</body>
+</html>

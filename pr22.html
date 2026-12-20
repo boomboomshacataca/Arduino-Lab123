@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- Иконка сайта (Favicon) -->
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Практическая работа 2.2 | Arduino Lab</title>
+
+    <!-- Подключаем общие стили сайта -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- ШАПКА САЙТА -->
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">A</span>
+                <span>Arduino<span class="green-text">Lab</span></span>
+            </a>
+
+            <nav class="navigation">
+                <a href="../index.html">Главная</a>
+                <a href="#method">Методика</a>
+                <a href="#photos">Фотографии</a>
+                <a href="#videos">Видео</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- ЗАГОЛОВОК РАБОТЫ -->
+        <section class="page-hero">
+            <div class="container">
+
+                <a href="../index.html" class="back-link">
+                    ← Вернуться к практическим работам
+                </a>
+
+                <div class="small-label">ПРАКТИЧЕСКАЯ РАБОТА 2.2</div>
+
+                <h1>
+                    Парковочный радар
+                    <span class="green-text">HC-SR04</span>
+                </h1>
+
+                <p>
+                    Разработка системы помощи при парковке
+                    с ультразвуковым датчиком, LCD-дисплеем,
+                    RGB-светодиодом и звуковой сигнализацией.
+                </p>
+
+                <div class="page-tags">
+                    <span>Arduino Uno</span>
+                    <span>HC-SR04</span>
+                    <span>LCD 16×2</span>
+                    <span>RGB LED</span>
+                    <span>I2C</span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ЦЕЛЬ И ЗАДАНИЕ -->
+        <section class="content-section">
+            <div class="container">
+
+                <div class="content-card">
+
+                    <div class="small-label">01 / ЦЕЛЬ РАБОТЫ</div>
+
+                    <h2>Цель и <span class="green-text">задание</span></h2>
+
+                    <p>
+                        Научиться измерять расстояние с помощью
+                        ультразвукового дальномера HC-SR04, выводить
+                        информацию на LCD-дисплей 16×2 по шине I2C,
+                        а также управлять RGB-светодиодом
+                        и пьезодинамиком в зависимости от расстояния
+                        до препятствия.
+                    </p>
+
+                    <h3>В ходе работы необходимо:</h3>
+
+                    <ul class="check-list">
+                        <li>Собрать схему парковочного радара на Arduino Uno.</li>
+                        <li>Подключить ультразвуковой датчик HC-SR04.</li>
+                        <li>Подключить LCD-дисплей с интерфейсом I2C.</li>
+                        <li>Реализовать световую и звуковую индикацию.</li>
+                        <li>Добавить переключение сантиметров и дюймов.</li>
+                        <li>Реализовать предупреждение STOP! при малом расстоянии.</li>
+                        <li>Проверить работу схемы в Tinkercad.</li>
+                    </ul>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ОБОРУДОВАНИЕ -->
+        <section class="content-section alternate-section">
+            <div class="container">
+
+                <div class="small-label">02 / КОМПОНЕНТЫ</div>
+
+                <h2>Используемое <span class="green-text">оборудование</span></h2>
+
+                <div class="component-grid">
+
+                    <div class="component-card">
+                        <span class="component-icon">01</span>
+                        <h3>Arduino Uno R3</h3>
+                        <p>Управляет всеми компонентами парковочного радара.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">02</span>
+                        <h3>HC-SR04</h3>
+                        <p>Измеряет расстояние до находящегося перед ним препятствия.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">03</span>
+                        <h3>LCD 16×2 I2C</h3>
+                        <p>Отображает расстояние, единицы измерения и предупреждения.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">04</span>
+                        <h3>RGB-светодиод</h3>
+                        <p>Показывает уровень приближения с помощью разных цветов.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">05</span>
+                        <h3>Пьезодинамик</h3>
+                        <p>Создаёт звуковые сигналы при приближении к препятствию.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">06</span>
+                        <h3>Тактовая кнопка</h3>
+                        <p>Переключает отображение расстояния между cm и in.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">07</span>
+                        <h3>Резисторы 220 Ом</h3>
+                        <p>Ограничивают ток через каналы RGB-светодиода.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">08</span>
+                        <h3>Макетная плата</h3>
+                        <p>Позволяет соединить компоненты без пайки.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ПОДКЛЮЧЕНИЕ -->
+        <section class="content-section">
+            <div class="container">
+
+                <div class="small-label">03 / ПОДКЛЮЧЕНИЕ</div>
+
+                <h2>Таблица <span class="green-text">подключения</span></h2>
+
+                <div class="table-wrapper">
+                    <table class="connection-table">
+
+                        <thead>
+                            <tr>
+                                <th>Вывод Arduino</th>
+                                <th>Режим</th>
+                                <th>Подключение</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>D11</td>
+                                <td>OUTPUT / PWM</td>
+                                <td>Красный канал R RGB-светодиода через резистор 220 Ом.</td>
+                            </tr>
+
+                            <tr>
+                                <td>D10</td>
+                                <td>OUTPUT / PWM</td>
+                                <td>Зелёный канал G RGB-светодиода через резистор 220 Ом.</td>
+                            </tr>
+
+                            <tr>
+                                <td>D9</td>
+                                <td>OUTPUT / PWM</td>
+                                <td>Синий канал B RGB-светодиода через резистор 220 Ом.</td>
+                            </tr>
+
+                            <tr>
+                                <td>D8</td>
+                                <td>OUTPUT</td>
+                                <td>Положительный вывод пьезодинамика.</td>
+                            </tr>
+
+                            <tr>
+                                <td>D7</td>
+                                <td>OUTPUT</td>
+                                <td>Вывод TRIG датчика HC-SR04.</td>
+                            </tr>
+
+                            <tr>
+                                <td>D6</td>
+                                <td>INPUT</td>
+                                <td>Вывод ECHO датчика HC-SR04.</td>
+                            </tr>
+
+                            <tr>
+                                <td>D2</td>
+                                <td>INPUT_PULLUP</td>
+                                <td>Кнопка переключения единиц измерения. Второй контакт соединён с GND.</td>
+                            </tr>
+
+                            <tr>
+                                <td>A4 (SDA)</td>
+                                <td>I2C</td>
+                                <td>Вывод SDA дисплея LCD.</td>
+                            </tr>
+
+                            <tr>
+                                <td>A5 (SCL)</td>
+                                <td>I2C</td>
+                                <td>Вывод SCL дисплея LCD.</td>
+                            </tr>
+
+                            <tr>
+                                <td>5V</td>
+                                <td>Питание</td>
+                                <td>Питание датчика HC-SR04 и LCD-дисплея.</td>
+                            </tr>
+
+                            <tr>
+                                <td>GND</td>
+                                <td>Общий</td>
+                                <td>Общий провод компонентов, катод RGB-светодиода и отрицательный вывод пьезодинамика.</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <p class="section-description" style="margin-top: 15px;">
+                    Адрес I2C-дисплея: 0x27. RGB-светодиод используется
+                    с общим катодом.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- МЕТОДИКА -->
+        <section class="content-section alternate-section" id="method">
+            <div class="container">
+
+                <div class="small-label">04 / ВЫПОЛНЕНИЕ</div>
+
+                <h2>Методика <span class="green-text">выполнения</span></h2>
+
+                <p class="section-description">
+                    Последовательность сборки, программирования
+                    и проверки парковочного радара.
+                </p>
+
+                <div class="steps-list">
+
+                    <div class="step-card">
+                        <span class="step-number">01</span>
+                        <div>
+                            <h3>Подготовка компонентов</h3>
+                            <p>
+                                Подготовить Arduino Uno, ультразвуковой датчик
+                                HC-SR04, LCD-дисплей 16×2 с модулем I2C,
+                                RGB-светодиод, три резистора 220 Ом,
+                                пьезодинамик, кнопку и соединительные провода.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">02</span>
+                        <div>
+                            <h3>Подключение датчика HC-SR04</h3>
+                            <p>
+                                Подключить вывод TRIG датчика к D7,
+                                а вывод ECHO — к D6.
+                                Подать питание 5V и соединить GND
+                                с общей землёй схемы.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">03</span>
+                        <div>
+                            <h3>Подключение RGB-светодиода</h3>
+                            <p>
+                                Подключить красный, зелёный и синий каналы
+                                RGB-светодиода через резисторы 220 Ом
+                                к выводам D11, D10 и D9 соответственно.
+                                Общий катод соединить с GND.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">04</span>
+                        <div>
+                            <h3>Подключение пьезодинамика и кнопки</h3>
+                            <p>
+                                Положительный вывод пьезодинамика подключить
+                                к D8, отрицательный — к GND.
+                                Кнопку переключения единиц измерения
+                                подключить к D2 и GND.
+                                Для кнопки использовать INPUT_PULLUP.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">05</span>
+                        <div>
+                            <h3>Подключение LCD-дисплея</h3>
+                            <p>
+                                Подключить SDA дисплея к A4,
+                                SCL — к A5, VCC — к 5V,
+                                GND — к общей земле.
+                                Для связи с дисплеем использовать интерфейс I2C
+                                и адрес 0x27.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">06</span>
+                        <div>
+                            <h3>Настройка программной части</h3>
+                            <p>
+                                Подключить библиотеки Wire.h
+                                и LiquidCrystal_I2C.h.
+                                Настроить режимы выводов и инициализировать
+                                LCD-дисплей с подсветкой.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">07</span>
+                        <div>
+                            <h3>Измерение расстояния</h3>
+                            <p>
+                                Реализовать отправку запускающего импульса
+                                через TRIG и получение отражённого сигнала
+                                через ECHO. Каждые 200 мс выполнять
+                                пять измерений, отбрасывать пустые отклики
+                                и вычислять среднее расстояние в сантиметрах.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">08</span>
+                        <div>
+                            <h3>Световая и звуковая индикация</h3>
+                            <p>
+                                Настроить изменение цвета RGB-светодиода
+                                в зависимости от расстояния:
+                                зелёный — более 100 см;
+                                жёлтый — 50–100 см;
+                                оранжевый — 20–50 см;
+                                красный — менее 20 см.
+                                При приближении препятствия звуковые сигналы
+                                должны учащаться.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">09</span>
+                        <div>
+                            <h3>Переключение режимов и предупреждение</h3>
+                            <p>
+                                Реализовать переключение сантиметров и дюймов
+                                при нажатии кнопки. Добавить защиту от дребезга
+                                контактов. При расстоянии менее 10 см
+                                выводить на дисплей предупреждение STOP!
+                                и включать непрерывный звуковой сигнал.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">10</span>
+                        <div>
+                            <h3>Проверка устройства</h3>
+                            <p>
+                                Проверить изменение показаний дисплея,
+                                работу световой и звуковой индикации,
+                                переключение единиц измерения
+                                и появление предупреждения STOP!
+                                при приближении препятствия.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="content-card" style="margin-top: 30px;">
+                    <h3>Особенности программы</h3>
+                    <p>
+                        Для выполнения операций без длительной остановки
+                        основного цикла используется функция millis().
+                        Она позволяет организовать периодический опрос
+                        датчика, обработку кнопки и управление звуковыми
+                        сигналами без постоянного применения delay().
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ФОТОГРАФИИ -->
+        <section class="content-section" id="photos">
+            <div class="container">
+
+                <div class="small-label">05 / ФОТОМАТЕРИАЛЫ</div>
+
+                <h2>Схемы и <span class="green-text">фотографии</span></h2>
+
+                <p class="section-description">
+                    Принципиальная схема, реальная сборка
+                    и виртуальная модель парковочного радара.
+                </p>
+
+                <div class="photo-grid">
+
+                    <div class="photo-card">
+                        <img
+                            src="../images/pr22/scheme-principle.png"
+                            alt="Принципиальная схема парковочного радара"
+                        >
+                        <div class="photo-caption">
+                            <h3>Принципиальная схема</h3>
+                            <p>Электрическое соединение компонентов.</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card">
+                        <img
+                            src="../images/pr22/scheme-real.png"
+                            alt="Реальная сборка парковочного радара"
+                        >
+                        <div class="photo-caption">
+                            <h3>Реальная сборка</h3>
+                            <p>Фотография собранного устройства.</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card">
+                        <img
+                            src="../images/pr22/scheme-tinkercad.png"
+                            alt="Схема парковочного радара в Tinkercad"
+                        >
+                        <div class="photo-caption">
+                            <h3>Модель в Tinkercad</h3>
+                            <p>Виртуальная сборка и моделирование схемы.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ВИДЕО -->
+        <section class="content-section alternate-section" id="videos">
+            <div class="container">
+
+                <div class="small-label">06 / ВИДЕОДЕМОНСТРАЦИЯ</div>
+
+                <h2>Видео <span class="green-text">выполнения</span></h2>
+
+                <p class="section-description">
+                    Демонстрация реального устройства
+                    и его виртуальной модели.
+                </p>
+
+                <div class="video-grid">
+
+                    <div class="video-card">
+                        <h3>Реальная сборка</h3>
+                        <p>Демонстрация работы собранного парковочного радара.</p>
+
+                        <!--
+                            ВИДЕО РЕАЛЬНОЙ СБОРКИ
+                            Файл: videos/pr22-real.mp4
+                        -->
+                        <video controls preload="metadata">
+                            <source
+                                src="../videos/pr22-real.mp4"
+                                type="video/mp4"
+                            >
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                    </div>
+
+                    <div class="video-card">
+                        <h3>Сборка в Tinkercad</h3>
+                        <p>Демонстрация виртуальной схемы.</p>
+
+                        <!--
+                            ВИДЕО TINKERCAD
+                            Файл: videos/pr22-tinkercad.mp4
+                        -->
+                        <video controls preload="metadata">
+                            <source
+                                src="../videos/pr22-tinkercad.mp4"
+                                type="video/mp4"
+                            >
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- РЕЗУЛЬТАТ -->
+        <section class="content-section">
+            <div class="container">
+
+                <div class="content-card result-card">
+
+                    <div class="small-label">07 / РЕЗУЛЬТАТ</div>
+
+                    <h2>Результат <span class="green-text">работы</span></h2>
+
+                    <p>
+                        В результате практической работы была разработана
+                        система помощи при парковке на базе Arduino Uno.
+                        Устройство измеряет расстояние до препятствия
+                        с помощью ультразвукового датчика HC-SR04,
+                        отображает показания на LCD-дисплее,
+                        изменяет цвет RGB-светодиода и частоту звуковых
+                        сигналов в зависимости от расстояния.
+                        Также реализованы переключение сантиметров и дюймов,
+                        обработка кнопки и предупреждение STOP!
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ПЕРЕХОД К ДРУГИМ РАБОТАМ -->
+        <section class="content-section alternate-section">
+            <div class="container work-navigation">
+
+                <a href="pr21.html" class="outline-button">
+                    ← Предыдущая работа
+                </a>
+
+                <a href="pr23.html" class="main-button">
+                    Следующая работа <span>→</span>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">A</span>
+                <span>Arduino<span class="green-text">Lab</span></span>
+            </a>
+
+            <p>Учебная практика • Программирование микроконтроллеров • 2026</p>
+
+        </div>
+    </footer>
+
+
+    <!-- Подключаем JavaScript -->
+    <script src="../js/script.js"></script>
+
+</body>
+</html>

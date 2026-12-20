@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- Иконка сайта (Favicon) -->
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Практическая работа 2.1 | Arduino Lab</title>
+
+    <!-- Подключаем общие стили.
+         Две точки ../ нужны, потому что файл находится в папке pages. -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">A</span>
+                <span>Arduino<span class="green-text">Lab</span></span>
+            </a>
+
+            <nav class="navigation">
+                <a href="../index.html">Главная</a>
+                <a href="#method">Методика</a>
+                <a href="#photos">Фотографии</a>
+                <a href="#videos">Видео</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- ЗАГОЛОВОК РАБОТЫ -->
+        <section class="page-hero">
+            <div class="container">
+
+                <a href="../index.html" class="back-link">
+                    ← Вернуться к практическим работам
+                </a>
+
+                <div class="small-label">ПРАКТИЧЕСКАЯ РАБОТА 2.1</div>
+
+                <h1>
+                    Регулирование яркости
+                    <span class="green-text">светодиода</span>
+                </h1>
+
+                <p>
+                    Управление яркостью светодиода с помощью двух
+                    тактовых кнопок на платформе Arduino Uno.
+                </p>
+
+                <div class="page-tags">
+                    <span>Arduino Uno</span>
+                    <span>PWM</span>
+                    <span>Кнопки</span>
+                    <span>Светодиод</span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ЦЕЛЬ И ЗАДАНИЕ -->
+        <section class="content-section">
+            <div class="container">
+
+                <div class="content-card">
+                    <div class="small-label">01 / ЦЕЛЬ РАБОТЫ</div>
+
+                    <h2>Цель и <span class="green-text">задание</span></h2>
+
+                    <p>
+                        Разработать устройство на базе Arduino Uno,
+                        позволяющее изменять яркость светодиода
+                        с помощью двух тактовых кнопок.
+                    </p>
+
+                    <h3>В ходе работы необходимо:</h3>
+
+                    <ul class="check-list">
+                        <li>Разработать электрическую схему.</li>
+                        <li>Написать скетч для Arduino Uno.</li>
+                        <li>Собрать схему в Tinkercad.</li>
+                        <li>Проверить работу устройства.</li>
+                        <li>Сфотографировать готовый проект.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ОБОРУДОВАНИЕ -->
+        <section class="content-section alternate-section">
+            <div class="container">
+
+                <div class="small-label">02 / КОМПОНЕНТЫ</div>
+
+                <h2>Используемое <span class="green-text">оборудование</span></h2>
+
+                <div class="component-grid">
+
+                    <div class="component-card">
+                        <span class="component-icon">01</span>
+                        <h3>Arduino Uno R3</h3>
+                        <p>Управляет кнопками и яркостью светодиода.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">02</span>
+                        <h3>Макетная плата</h3>
+                        <p>Используется для сборки схемы без пайки.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">03</span>
+                        <h3>Тактовые кнопки</h3>
+                        <p>Две кнопки для увеличения и уменьшения яркости.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">04</span>
+                        <h3>Резисторы 1 кОм</h3>
+                        <p>Два стягивающих резистора и один токоограничивающий.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">05</span>
+                        <h3>Красный светодиод</h3>
+                        <p>Показывает изменение уровня яркости.</p>
+                    </div>
+
+                    <div class="component-card">
+                        <span class="component-icon">06</span>
+                        <h3>Соединительные провода</h3>
+                        <p>Обеспечивают соединение компонентов схемы.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ПОДКЛЮЧЕНИЕ -->
+        <section class="content-section">
+            <div class="container">
+
+                <div class="small-label">03 / ПОДКЛЮЧЕНИЕ</div>
+
+                <h2>Таблица <span class="green-text">подключения</span></h2>
+
+                <div class="table-wrapper">
+                    <table class="connection-table">
+
+                        <thead>
+                            <tr>
+                                <th>Вывод Arduino</th>
+                                <th>Режим</th>
+                                <th>Подключение</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>D12</td>
+                                <td>INPUT</td>
+                                <td>Кнопка увеличения яркости и резистор на GND.</td>
+                            </tr>
+
+                            <tr>
+                                <td>D11 (PWM)</td>
+                                <td>OUTPUT</td>
+                                <td>Через резистор 1 кОм подключён к аноду светодиода.</td>
+                            </tr>
+
+                            <tr>
+                                <td>D10</td>
+                                <td>INPUT</td>
+                                <td>Кнопка уменьшения яркости и резистор на GND.</td>
+                            </tr>
+
+                            <tr>
+                                <td>5V</td>
+                                <td>Питание</td>
+                                <td>Плюсовая шина макетной платы и контакты кнопок.</td>
+                            </tr>
+
+                            <tr>
+                                <td>GND</td>
+                                <td>Общий</td>
+                                <td>Минусовая шина, резисторы и катод светодиода.</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- МЕТОДИКА -->
+        <section class="content-section alternate-section" id="method">
+            <div class="container">
+
+                <div class="small-label">04 / ВЫПОЛНЕНИЕ</div>
+
+                <h2>Методика <span class="green-text">выполнения</span></h2>
+
+                <p class="section-description">
+                    Последовательность выполнения практической работы.
+                </p>
+
+                <div class="steps-list">
+
+                    <div class="step-card">
+                        <span class="step-number">01</span>
+                        <div>
+                            <h3>Подготовка компонентов</h3>
+                            <p>
+                                Подготовить плату Arduino Uno, макетную плату,
+                                две тактовые кнопки, три резистора сопротивлением
+                                1 кОм, светодиод и соединительные провода.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">02</span>
+                        <div>
+                            <h3>Подключение кнопок</h3>
+                            <p>
+                                Подключить одну кнопку к цифровому выводу D10,
+                                вторую — к D12. Вторые контакты кнопок соединить
+                                с питанием +5 В. Каждый вход дополнительно
+                                соединить с GND через резистор 1 кОм.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">03</span>
+                        <div>
+                            <h3>Подключение светодиода</h3>
+                            <p>
+                                Подключить анод светодиода к выводу D11
+                                через резистор 1 кОм, а катод соединить с GND.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">04</span>
+                        <div>
+                            <h3>Написание программы</h3>
+                            <p>
+                                Создать скетч, в котором переменная level
+                                хранит текущую яркость светодиода.
+                                Для управления яркостью использовать функцию
+                                analogWrite().
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">05</span>
+                        <div>
+                            <h3>Проверка кнопок</h3>
+                            <p>
+                                Настроить выводы D10 и D12 как INPUT,
+                                а D11 — как OUTPUT. При нажатии кнопки
+                                D12 увеличивать яркость, при нажатии D10 —
+                                уменьшать её.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">06</span>
+                        <div>
+                            <h3>Проверка работы</h3>
+                            <p>
+                                Запустить схему и проверить изменение яркости.
+                                Убедиться, что яркость не выходит за пределы
+                                от 0 до 255.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ФОТОГРАФИИ -->
+        <section class="content-section" id="photos">
+            <div class="container">
+
+                <div class="small-label">05 / ФОТОМАТЕРИАЛЫ</div>
+
+                <h2>Схемы и <span class="green-text">фотографии</span></h2>
+
+                <p class="section-description">
+                    Принципиальная схема, виртуальная модель
+                    и фотография готового устройства.
+                </p>
+
+                <div class="photo-grid">
+
+                    <div class="photo-card">
+                        <img
+                            src="../images/pr21/scheme-principle.png"
+                            alt="Принципиальная схема работы 2.1"
+                        >
+                        <div class="photo-caption">
+                            <h3>Принципиальная схема</h3>
+                            <p>Электрическое соединение компонентов.</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card">
+                        <img
+                            src="../images/pr21/scheme-real.png"
+                            alt="Реальная сборка работы 2.1"
+                        >
+                        <div class="photo-caption">
+                            <h3>Реальная сборка</h3>
+                            <p>Фотография собранного устройства.</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card">
+                        <img
+                            src="../images/pr21/scheme-tinkercad.png"
+                            alt="Модель схемы в Tinkercad"
+                        >
+                        <div class="photo-caption">
+                            <h3>Модель в Tinkercad</h3>
+                            <p>Виртуальная сборка электрической схемы.</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card">
+                        <img
+                            src="../images/pr21/sketch.png"
+                            alt="Скетч программы Arduino"
+                        >
+                        <div class="photo-caption">
+                            <h3>Скетч программы</h3>
+                            <p>Программный код в Arduino IDE.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ВИДЕО -->
+        <section class="content-section alternate-section" id="videos">
+            <div class="container">
+
+                <div class="small-label">06 / ВИДЕОДЕМОНСТРАЦИЯ</div>
+
+                <h2>Видео <span class="green-text">выполнения</span></h2>
+
+                <p class="section-description">
+                    Демонстрация реальной сборки и виртуального моделирования.
+                </p>
+
+                <div class="video-grid">
+
+                    <div class="video-card">
+                        <h3>Реальная сборка</h3>
+                        <p>Демонстрация физического устройства.</p>
+
+                        <!--
+                            ВИДЕО РЕАЛЬНОЙ СБОРКИ
+                            Файл должен находиться здесь:
+                            videos/pr21-real.mp4
+                        -->
+                        <video controls preload="metadata">
+                            <source
+                                src="../videos/pr21-real.mp4"
+                                type="video/mp4"
+                            >
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                    </div>
+
+                    <div class="video-card">
+                        <h3>Сборка в Tinkercad</h3>
+                        <p>Демонстрация виртуальной схемы.</p>
+
+                        <!--
+                            ВИДЕО TINKERCAD
+                            Файл должен находиться здесь:
+                            videos/pr21-tinkercad.mp4
+                        -->
+                        <video controls preload="metadata">
+                            <source
+                                src="../videos/pr21-tinkercad.mp4"
+                                type="video/mp4"
+                            >
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- РЕЗУЛЬТАТ -->
+        <section class="content-section">
+            <div class="container">
+
+                <div class="content-card result-card">
+                    <div class="small-label">07 / РЕЗУЛЬТАТ</div>
+
+                    <h2>Результат <span class="green-text">работы</span></h2>
+
+                    <p>
+                        В результате практической работы была разработана
+                        и собрана схема регулирования яркости светодиода
+                        с помощью двух тактовых кнопок на Arduino Uno.
+                        При нажатии одной кнопки яркость увеличивается,
+                        а при нажатии другой — уменьшается.
+                        Для управления яркостью используется ШИМ-сигнал
+                        с помощью функции analogWrite().
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ПЕРЕХОД К ДРУГИМ РАБОТАМ -->
+        <section class="content-section alternate-section">
+            <div class="container work-navigation">
+
+                <a href="../index.html" class="outline-button">
+                    ← Все практические работы
+                </a>
+
+                <a href="pr22.html" class="main-button">
+                    Следующая работа <span>→</span>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">A</span>
+                <span>Arduino<span class="green-text">Lab</span></span>
+            </a>
+
+            <p>Учебная практика • Программирование микроконтроллеров • 2026</p>
+
+        </div>
+    </footer>
+
+
+    <script src="../js/script.js"></script>
+
+</body>
+</html>

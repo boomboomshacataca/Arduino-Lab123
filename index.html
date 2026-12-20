@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Arduino Lab | Учебная практика</title>
+
+    <!-- Подключаем общий файл стилей -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ШАПКА САЙТА -->
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">A</span>
+                <span>Arduino<span class="green-text">Lab</span></span>
+            </a>
+
+            <nav class="navigation">
+                <a href="#home">Главная</a>
+                <a href="#works">Практические работы</a>
+                <a href="#about">О проекте</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <main>
+
+        <section class="hero" id="home">
+            <div class="container hero-content">
+
+                <div class="hero-text">
+                    <div class="small-label">
+                        <span class="status-dot"></span>
+                        УЧЕБНЫЙ ПРОЕКТ • 2026
+                    </div>
+
+                    <h1>
+                        Изучаем мир
+                        <span class="green-text">Arduino</span>
+                    </h1>
+
+                    <p>
+                        Интерактивное представление учебной практики
+                        по программированию микроконтроллеров.
+                        Здесь собраны четыре практические работы,
+                        методики выполнения, фотографии схем и видеодемонстрации.
+                    </p>
+
+                    <a href="#works" class="main-button">
+                        Смотреть работы <span>→</span>
+                    </a>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="circuit-card">
+                        <div class="circuit-top">
+                            <span class="circuit-dot"></span>
+                            <span class="circuit-dot"></span>
+                            <span class="circuit-dot"></span>
+                            <span class="circuit-name">ARDUINO UNO</span>
+                        </div>
+
+                        <div class="board">
+                            <div class="board-chip">ATmega328P</div>
+                            <div class="board-usb">USB</div>
+                            <div class="board-power"></div>
+                            <div class="board-pin pin-one"></div>
+                            <div class="board-pin pin-two"></div>
+                            <div class="board-pin pin-three"></div>
+                            <div class="board-pin pin-four"></div>
+                            <div class="board-text">ARDUINO</div>
+                        </div>
+
+                        <div class="circuit-bottom">
+                            <span>MICROCONTROLLER</span>
+                            <span class="green-text">● ONLINE</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ПРАКТИЧЕСКИЕ РАБОТЫ -->
+        <section class="works-section" id="works">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div class="small-label">МОЯ ПРАКТИКА</div>
+                    <h2>Практические <span class="green-text">работы</span></h2>
+                    <p>
+                        Выберите работу, чтобы изучить её цель,
+                        оборудование, методику выполнения и результаты.
+                    </p>
+                </div>
+
+
+                <div class="works-grid">
+
+                    <!-- ПРАКТИЧЕСКАЯ РАБОТА 2.1 -->
+                    <article class="work-card">
+
+                        <div class="work-image">
+                            <!--
+                                ФОТО ДЛЯ КАРТОЧКИ 2.1
+                                Файл: images/pr21/scheme-principle.png
+                                Если захочешь другое фото, замени название здесь.
+                            -->
+                            <img
+                                src="images/pr21/scheme-principle.png"
+                                alt="Схема регулирования яркости светодиода"
+                            >
+                            <span class="work-number">01</span>
+                        </div>
+
+                        <div class="work-info">
+                            <span class="work-category">ARDUINO UNO</span>
+
+                            <h3>Регулирование яркости светодиода</h3>
+
+                            <p>
+                                Управление яркостью светодиода
+                                с помощью двух тактовых кнопок.
+                            </p>
+
+                            <a href="pages/pr21.html" class="work-link">
+                                Изучить работу <span>→</span>
+                            </a>
+                        </div>
+
+                    </article>
+
+
+                    <!-- ПРАКТИЧЕСКАЯ РАБОТА 2.2 -->
+                    <article class="work-card">
+
+                        <div class="work-image">
+                            <!-- ФОТО: images/pr22/scheme-principle.png -->
+                            <img
+                                src="images/pr22/scheme-principle.png"
+                                alt="Парковочный радар с HC-SR04"
+                            >
+                            <span class="work-number">02</span>
+                        </div>
+
+                        <div class="work-info">
+                            <span class="work-category">УЛЬТРАЗВУКОВОЙ ДАТЧИК</span>
+
+                            <h3>Парковочный радар HC-SR04</h3>
+
+                            <p>
+                                Измерение расстояния и предупреждение
+                                с помощью световой и звуковой индикации.
+                            </p>
+
+                            <a href="pages/pr22.html" class="work-link">
+                                Изучить работу <span>→</span>
+                            </a>
+                        </div>
+
+                    </article>
+
+
+                    <!-- ПРАКТИЧЕСКАЯ РАБОТА 2.3 -->
+                    <article class="work-card">
+
+                        <div class="work-image">
+                            <!-- ФОТО: images/pr23/scheme-principle.png -->
+                            <img
+                                src="images/pr23/scheme-principle.png"
+                                alt="Парковочный радар с аналоговым звуковым модулем"
+                            >
+                            <span class="work-number">03</span>
+                        </div>
+
+                        <div class="work-info">
+                            <span class="work-category">CIRKIT DESIGNER</span>
+
+                            <h3>Парковочный радар с аналоговым датчиком</h3>
+
+                            <p>
+                                Работа с датчиками, дисплеем LCD
+                                и звуковой сигнализацией.
+                            </p>
+
+                            <a href="pages/pr23.html" class="work-link">
+                                Изучить работу <span>→</span>
+                            </a>
+                        </div>
+
+                    </article>
+
+
+                    <!-- ПРАКТИЧЕСКАЯ РАБОТА 2.4 -->
+                    <article class="work-card">
+
+                        <div class="work-image">
+                            <!-- ФОТО: images/pr24/scheme-principle.png -->
+                            <img
+                                src="images/pr24/scheme-principle.png"
+                                alt="Игра Бинарная схватка"
+                            >
+                            <span class="work-number">04</span>
+                        </div>
+
+                        <div class="work-info">
+                            <span class="work-category">ИГРОВОЙ ПРОЕКТ</span>
+
+                            <h3>Бинарная схватка</h3>
+
+                            <p>
+                                Обучающая игра для перевода
+                                десятичных чисел в двоичный код.
+                            </p>
+
+                            <a href="pages/pr24.html" class="work-link">
+                                Изучить работу <span>→</span>
+                            </a>
+                        </div>
+
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ИНФОРМАЦИЯ О ПРОЕКТЕ -->
+        <section class="about-section" id="about">
+            <div class="container about-content">
+
+                <div>
+                    <div class="small-label">О ПРОЕКТЕ</div>
+                    <h2>От схемы до <span class="green-text">результата</span></h2>
+                </div>
+
+                <p>
+                    Данный сайт создан для демонстрации результатов
+                    учебной практики по дисциплине
+                    «Программирование микроконтроллеров».
+                    В нём представлены выполненные практические работы,
+                    фотографии реальных и виртуальных сборок,
+                    а также видеоматериалы.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ПОДВАЛ САЙТА -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">A</span>
+                <span>Arduino<span class="green-text">Lab</span></span>
+            </a>
+
+            <p>Учебная практика • Программирование микроконтроллеров • 2026</p>
+
+        </div>
+    </footer>
+
+
+    <!-- Подключаем JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
